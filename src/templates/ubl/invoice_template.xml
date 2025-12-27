@@ -1,0 +1,582 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    UBL 2.3 Invoice Template for DBNAlliance
+    Purpose: Standard e-invoice format compliant with US e-invoicing requirements
+    Standard: UBL 2.3 (Universal Business Language)
+    Network: DBNAlliance
+    Version: 1.0
+    Date: 2025-01-15
+
+    Key Features:
+    - EIN (Employer Identification Number) as primary identifier
+    - Tax calculations compliant with US tax requirements
+    - Support for state and local taxes
+    - Payment terms and methods
+    - Line item details with commodity codes
+-->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+         xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+
+    <!-- UBL Version -->
+    <cbc:UBLVersionID>2.3</cbc:UBLVersionID>
+
+    <!-- Customization ID - DBNAlliance Profile -->
+    <cbc:CustomizationID>urn:dbnalliance:ubl:2.3:invoice:us</cbc:CustomizationID>
+
+    <!-- Profile ID - US E-Invoicing Profile -->
+    <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+
+    <!-- Invoice Number -->
+    <cbc:ID>INV-2025-00001</cbc:ID>
+
+    <!-- Issue Date (YYYY-MM-DD) -->
+    <cbc:IssueDate>2025-01-15</cbc:IssueDate>
+
+    <!-- Issue Time (HH:MM:SS) -->
+    <cbc:IssueTime>14:30:00</cbc:IssueTime>
+
+    <!-- Due Date -->
+    <cbc:DueDate>2025-02-14</cbc:DueDate>
+
+    <!-- Invoice Type Code
+         380 = Commercial Invoice
+         381 = Credit Note
+         384 = Corrected Invoice
+         386 = Prepayment Invoice
+    -->
+    <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+
+    <!-- Note/Comments -->
+    <cbc:Note>Payment terms: Net 30 days. Please include invoice number on payment.</cbc:Note>
+
+    <!-- Tax Point Date (Date when VAT/Tax becomes applicable) -->
+    <cbc:TaxPointDate>2025-01-15</cbc:TaxPointDate>
+
+    <!-- Document Currency Code (ISO 4217) -->
+    <cbc:DocumentCurrencyCode>USD</cbc:DocumentCurrencyCode>
+
+    <!-- Tax Currency Code (if different from document currency) -->
+    <cbc:TaxCurrencyCode>USD</cbc:TaxCurrencyCode>
+
+    <!-- Accounting Cost (Cost Center, GL Account, etc.) -->
+    <cbc:AccountingCost>CC-SALES-001</cbc:AccountingCost>
+
+    <!-- Buyer Reference (Purchase Order Number) -->
+    <cbc:BuyerReference>PO-2025-12345</cbc:BuyerReference>
+
+    <!-- Invoice Period (if applicable) -->
+    <cac:InvoicePeriod>
+        <cbc:StartDate>2025-01-01</cbc:StartDate>
+        <cbc:EndDate>2025-01-31</cbc:EndDate>
+        <cbc:DescriptionCode>35</cbc:DescriptionCode> <!-- Monthly -->
+    </cac:InvoicePeriod>
+
+    <!-- Order Reference (Purchase Order) -->
+    <cac:OrderReference>
+        <cbc:ID>PO-2025-12345</cbc:ID>
+        <cbc:SalesOrderID>SO-2025-67890</cbc:SalesOrderID>
+        <cbc:IssueDate>2025-01-10</cbc:IssueDate>
+    </cac:OrderReference>
+
+    <!-- Billing Reference (Previous Invoice if applicable) -->
+    <cac:BillingReference>
+        <cac:InvoiceDocumentReference>
+            <cbc:ID>INV-2024-99999</cbc:ID>
+            <cbc:IssueDate>2024-12-15</cbc:IssueDate>
+        </cac:InvoiceDocumentReference>
+    </cac:BillingReference>
+
+    <!-- Contract Document Reference -->
+    <cac:ContractDocumentReference>
+        <cbc:ID>CONTRACT-2024-001</cbc:ID>
+        <cbc:DocumentType>Framework Agreement</cbc:DocumentType>
+    </cac:ContractDocumentReference>
+
+    <!-- Additional Document Reference (e.g., Delivery Note) -->
+    <cac:AdditionalDocumentReference>
+        <cbc:ID>DN-2025-00001</cbc:ID>
+        <cbc:DocumentType>Delivery Note</cbc:DocumentType>
+        <cbc:DocumentDescription>Goods delivered on 2025-01-14</cbc:DocumentDescription>
+    </cac:AdditionalDocumentReference>
+
+    <!-- ==================================================================== -->
+    <!-- SUPPLIER (SELLER) PARTY INFORMATION -->
+    <!-- ==================================================================== -->
+    <cac:AccountingSupplierParty>
+        <cac:Party>
+            <!-- Supplier Identification - EIN (Employer Identification Number) -->
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="EIN">12-3456789</cbc:ID>
+            </cac:PartyIdentification>
+
+            <!-- Additional Identifiers -->
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="DUNS">123456789</cbc:ID> <!-- D-U-N-S Number -->
+            </cac:PartyIdentification>
+
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="GLN">1234567890123</cbc:ID> <!-- Global Location Number -->
+            </cac:PartyIdentification>
+
+            <!-- Supplier Name -->
+            <cac:PartyName>
+                <cbc:Name>ABC Manufacturing Inc.</cbc:Name>
+            </cac:PartyName>
+
+            <!-- Postal Address -->
+            <cac:PostalAddress>
+                <cbc:StreetName>123 Industrial Parkway</cbc:StreetName>
+                <cbc:AdditionalStreetName>Suite 500</cbc:AdditionalStreetName>
+                <cbc:CityName>Los Angeles</cbc:CityName>
+                <cbc:PostalZone>90001</cbc:PostalZone>
+                <cbc:CountrySubentity>CA</cbc:CountrySubentity>
+                <cbc:CountrySubentityCode>US-CA</cbc:CountrySubentityCode>
+                <cac:Country>
+                    <cbc:IdentificationCode>US</cbc:IdentificationCode>
+                    <cbc:Name>United States</cbc:Name>
+                </cac:Country>
+            </cac:PostalAddress>
+
+            <!-- Tax Scheme (Federal Tax) -->
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>12-3456789</cbc:CompanyID> <!-- EIN -->
+                <cac:TaxScheme>
+                    <cbc:ID>EIN</cbc:ID>
+                    <cbc:Name>Federal Tax Identification</cbc:Name>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+
+            <!-- State Tax Registration -->
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>SR-CA-123456789</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>STATE</cbc:ID>
+                    <cbc:Name>California Sales Tax</cbc:Name>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+
+            <!-- Legal Entity Information -->
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>ABC Manufacturing Incorporated</cbc:RegistrationName>
+                <cbc:CompanyID schemeID="EIN">12-3456789</cbc:CompanyID>
+                <cbc:CompanyLegalForm>Corporation</cbc:CompanyLegalForm>
+                <cac:RegistrationAddress>
+                    <cbc:CityName>Los Angeles</cbc:CityName>
+                    <cbc:CountrySubentity>CA</cbc:CountrySubentity>
+                    <cac:Country>
+                        <cbc:IdentificationCode>US</cbc:IdentificationCode>
+                    </cac:Country>
+                </cac:RegistrationAddress>
+            </cac:PartyLegalEntity>
+
+            <!-- Contact Information -->
+            <cac:Contact>
+                <cbc:Name>John Smith</cbc:Name>
+                <cbc:Telephone>+1-213-555-0100</cbc:Telephone>
+                <cbc:ElectronicMail>billing@abcmanufacturing.com</cbc:ElectronicMail>
+            </cac:Contact>
+        </cac:Party>
+    </cac:AccountingSupplierParty>
+
+    <!-- ==================================================================== -->
+    <!-- CUSTOMER (BUYER) PARTY INFORMATION -->
+    <!-- ==================================================================== -->
+    <cac:AccountingCustomerParty>
+        <cac:Party>
+            <!-- Customer Identification - EIN -->
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="EIN">98-7654321</cbc:ID>
+            </cac:PartyIdentification>
+
+            <!-- Customer Internal ID -->
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="BUYER">CUST-001234</cbc:ID>
+            </cac:PartyIdentification>
+
+            <!-- Customer Name -->
+            <cac:PartyName>
+                <cbc:Name>XYZ Retail Corporation</cbc:Name>
+            </cac:PartyName>
+
+            <!-- Postal Address -->
+            <cac:PostalAddress>
+                <cbc:StreetName>456 Commerce Boulevard</cbc:StreetName>
+                <cbc:AdditionalStreetName>Building A</cbc:AdditionalStreetName>
+                <cbc:CityName>New York</cbc:CityName>
+                <cbc:PostalZone>10001</cbc:PostalZone>
+                <cbc:CountrySubentity>NY</cbc:CountrySubentity>
+                <cbc:CountrySubentityCode>US-NY</cbc:CountrySubentityCode>
+                <cac:Country>
+                    <cbc:IdentificationCode>US</cbc:IdentificationCode>
+                    <cbc:Name>United States</cbc:Name>
+                </cac:Country>
+            </cac:PostalAddress>
+
+            <!-- Tax Scheme -->
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>98-7654321</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>EIN</cbc:ID>
+                    <cbc:Name>Federal Tax Identification</cbc:Name>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+
+            <!-- Legal Entity Information -->
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>XYZ Retail Corporation</cbc:RegistrationName>
+                <cbc:CompanyID schemeID="EIN">98-7654321</cbc:CompanyID>
+                <cbc:CompanyLegalForm>Corporation</cbc:CompanyLegalForm>
+            </cac:PartyLegalEntity>
+
+            <!-- Contact Information -->
+            <cac:Contact>
+                <cbc:Name>Jane Doe</cbc:Name>
+                <cbc:Telephone>+1-212-555-0200</cbc:Telephone>
+                <cbc:ElectronicMail>accounts.payable@xyzretail.com</cbc:ElectronicMail>
+            </cac:Contact>
+        </cac:Party>
+    </cac:AccountingCustomerParty>
+
+    <!-- ==================================================================== -->
+    <!-- DELIVERY INFORMATION -->
+    <!-- ==================================================================== -->
+    <cac:Delivery>
+        <cbc:ActualDeliveryDate>2025-01-14</cbc:ActualDeliveryDate>
+        <cac:DeliveryLocation>
+            <cbc:ID schemeID="GLN">9876543210987</cbc:ID>
+            <cac:Address>
+                <cbc:StreetName>789 Distribution Center Drive</cbc:StreetName>
+                <cbc:CityName>Newark</cbc:CityName>
+                <cbc:PostalZone>07101</cbc:PostalZone>
+                <cbc:CountrySubentity>NJ</cbc:CountrySubentity>
+                <cac:Country>
+                    <cbc:IdentificationCode>US</cbc:IdentificationCode>
+                </cac:Country>
+            </cac:Address>
+        </cac:DeliveryLocation>
+        <cac:DeliveryParty>
+            <cac:PartyName>
+                <cbc:Name>XYZ Retail - Newark Warehouse</cbc:Name>
+            </cac:PartyName>
+        </cac:DeliveryParty>
+    </cac:Delivery>
+
+    <!-- ==================================================================== -->
+    <!-- PAYMENT MEANS -->
+    <!-- ==================================================================== -->
+    <cac:PaymentMeans>
+        <!-- Payment Means Code
+             30 = Credit Transfer
+             48 = Bank Card
+             49 = Direct Debit
+             58 = SEPA Credit Transfer
+        -->
+        <cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>
+        <cbc:PaymentChannelCode>IBAN</cbc:PaymentChannelCode>
+        <cbc:InstructionNote>ACH Transfer - Include invoice number in reference</cbc:InstructionNote>
+
+        <!-- Payment Due Date -->
+        <cbc:PaymentDueDate>2025-02-14</cbc:PaymentDueDate>
+
+        <!-- Payee Financial Account (Supplier Bank Account) -->
+        <cac:PayeeFinancialAccount>
+            <cbc:ID>1234567890</cbc:ID> <!-- Account Number -->
+            <cbc:Name>ABC Manufacturing Inc.</cbc:Name>
+            <cac:FinancialInstitutionBranch>
+                <cbc:ID>021000021</cbc:ID> <!-- ABA Routing Number -->
+                <cbc:Name>First National Bank</cbc:Name>
+                <cac:FinancialInstitution>
+                    <cbc:ID schemeID="BIC">FNBAUS33XXX</cbc:ID>
+                    <cbc:Name>First National Bank</cbc:Name>
+                </cac:FinancialInstitution>
+            </cac:FinancialInstitutionBranch>
+        </cac:PayeeFinancialAccount>
+    </cac:PaymentMeans>
+
+    <!-- ==================================================================== -->
+    <!-- PAYMENT TERMS -->
+    <!-- ==================================================================== -->
+    <cac:PaymentTerms>
+        <cbc:Note>Net 30 days from invoice date. 2% discount if paid within 10 days.</cbc:Note>
+        <cbc:SettlementPeriod>
+            <cbc:DurationMeasure unitCode="DAY">30</cbc:DurationMeasure>
+        </cbc:SettlementPeriod>
+    </cac:PaymentTerms>
+
+    <!-- ==================================================================== -->
+    <!-- ALLOWANCES AND CHARGES (Document Level) -->
+    <!-- ==================================================================== -->
+
+    <!-- Trade Discount -->
+    <cac:AllowanceCharge>
+        <cbc:ChargeIndicator>false</cbc:ChargeIndicator> <!-- false = Allowance/Discount -->
+        <cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode> <!-- Discount -->
+        <cbc:AllowanceChargeReason>Volume Discount</cbc:AllowanceChargeReason>
+        <cbc:MultiplierFactorNumeric>5.00</cbc:MultiplierFactorNumeric> <!-- 5% -->
+        <cbc:Amount currencyID="USD">500.00</cbc:Amount>
+        <cbc:BaseAmount currencyID="USD">10000.00</cbc:BaseAmount>
+        <cac:TaxCategory>
+            <cbc:ID>S</cbc:ID> <!-- Standard rate -->
+            <cbc:Percent>8.875</cbc:Percent> <!-- NY Sales Tax -->
+            <cac:TaxScheme>
+                <cbc:ID>SALES</cbc:ID>
+                <cbc:Name>Sales Tax</cbc:Name>
+            </cac:TaxScheme>
+        </cac:TaxCategory>
+    </cac:AllowanceCharge>
+
+    <!-- Shipping Charge -->
+    <cac:AllowanceCharge>
+        <cbc:ChargeIndicator>true</cbc:ChargeIndicator> <!-- true = Charge -->
+        <cbc:AllowanceChargeReasonCode>FC</cbc:AllowanceChargeReasonCode> <!-- Freight/Shipping -->
+        <cbc:AllowanceChargeReason>Freight Charges</cbc:AllowanceChargeReason>
+        <cbc:Amount currencyID="USD">250.00</cbc:Amount>
+        <cac:TaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>8.875</cbc:Percent>
+            <cac:TaxScheme>
+                <cbc:ID>SALES</cbc:ID>
+                <cbc:Name>Sales Tax</cbc:Name>
+            </cac:TaxScheme>
+        </cac:TaxCategory>
+    </cac:AllowanceCharge>
+
+    <!-- ==================================================================== -->
+    <!-- TAX TOTAL -->
+    <!-- ==================================================================== -->
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="USD">861.09</cbc:TaxAmount>
+
+        <!-- Sales Tax Breakdown -->
+        <cac:TaxSubtotal>
+            <cbc:TaxableAmount currencyID="USD">9700.00</cbc:TaxableAmount> <!-- Subtotal minus discount plus shipping -->
+            <cbc:TaxAmount currencyID="USD">861.09</cbc:TaxAmount>
+            <cac:TaxCategory>
+                <cbc:ID>S</cbc:ID> <!-- Standard Rate -->
+                <cbc:Percent>8.875</cbc:Percent> <!-- NY Sales Tax Rate -->
+                <cac:TaxScheme>
+                    <cbc:ID>SALES</cbc:ID>
+                    <cbc:Name>Sales Tax</cbc:Name>
+                </cac:TaxScheme>
+            </cac:TaxCategory>
+        </cac:TaxSubtotal>
+    </cac:TaxTotal>
+
+    <!-- ==================================================================== -->
+    <!-- LEGAL MONETARY TOTAL -->
+    <!-- ==================================================================== -->
+    <cac:LegalMonetaryTotal>
+        <!-- Line Extension Amount (Sum of all line amounts before discounts/charges) -->
+        <cbc:LineExtensionAmount currencyID="USD">10000.00</cbc:LineExtensionAmount>
+
+        <!-- Tax Exclusive Amount (after line discounts/charges, before tax) -->
+        <cbc:TaxExclusiveAmount currencyID="USD">9750.00</cbc:TaxExclusiveAmount>
+
+        <!-- Tax Inclusive Amount (including all taxes) -->
+        <cbc:TaxInclusiveAmount currencyID="USD">10611.09</cbc:TaxInclusiveAmount>
+
+        <!-- Allowance Total Amount -->
+        <cbc:AllowanceTotalAmount currencyID="USD">500.00</cbc:AllowanceTotalAmount>
+
+        <!-- Charge Total Amount -->
+        <cbc:ChargeTotalAmount currencyID="USD">250.00</cbc:ChargeTotalAmount>
+
+        <!-- Prepaid Amount (if any) -->
+        <cbc:PrepaidAmount currencyID="USD">0.00</cbc:PrepaidAmount>
+
+        <!-- Payable Rounding Amount -->
+        <cbc:PayableRoundingAmount currencyID="USD">0.00</cbc:PayableRoundingAmount>
+
+        <!-- Payable Amount (Final amount due) -->
+        <cbc:PayableAmount currencyID="USD">10611.09</cbc:PayableAmount>
+    </cac:LegalMonetaryTotal>
+
+    <!-- ==================================================================== -->
+    <!-- INVOICE LINES -->
+    <!-- ==================================================================== -->
+
+    <!-- Line 1 -->
+    <cac:InvoiceLine>
+        <cbc:ID>1</cbc:ID>
+        <cbc:Note>High-quality industrial widgets</cbc:Note>
+
+        <!-- Quantity -->
+        <cbc:InvoicedQuantity unitCode="EA">100</cbc:InvoicedQuantity> <!-- EA = Each -->
+
+        <!-- Line Extension Amount (Quantity × Price) -->
+        <cbc:LineExtensionAmount currencyID="USD">5000.00</cbc:LineExtensionAmount>
+
+        <!-- Accounting Cost (Cost Center) -->
+        <cbc:AccountingCost>CC-PROD-001</cbc:AccountingCost>
+
+        <!-- Order Line Reference -->
+        <cac:OrderLineReference>
+            <cbc:LineID>10</cbc:LineID>
+            <cac:OrderReference>
+                <cbc:ID>PO-2025-12345</cbc:ID>
+            </cac:OrderReference>
+        </cac:OrderLineReference>
+
+        <!-- Item -->
+        <cac:Item>
+            <cbc:Description>Premium Industrial Widget - Model X500</cbc:Description>
+            <cbc:Name>Industrial Widget X500</cbc:Name>
+
+            <!-- Buyer's Item Identification -->
+            <cac:BuyersItemIdentification>
+                <cbc:ID>WIDGET-X500-BUY</cbc:ID>
+            </cac:BuyersItemIdentification>
+
+            <!-- Seller's Item Identification -->
+            <cac:SellersItemIdentification>
+                <cbc:ID>WGT-X500</cbc:ID>
+            </cac:SellersItemIdentification>
+
+            <!-- Standard Item Identification (GTIN, UPC, etc.) -->
+            <cac:StandardItemIdentification>
+                <cbc:ID schemeID="GTIN">01234567890123</cbc:ID>
+            </cac:StandardItemIdentification>
+
+            <!-- Commodity Classification (UNSPSC) -->
+            <cac:CommodityClassification>
+                <cbc:ItemClassificationCode listID="UNSPSC">31201500</cbc:ItemClassificationCode>
+            </cac:CommodityClassification>
+
+            <!-- Tax Category for Item -->
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>8.875</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>SALES</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+
+            <!-- Additional Item Properties -->
+            <cac:AdditionalItemProperty>
+                <cbc:Name>Color</cbc:Name>
+                <cbc:Value>Blue</cbc:Value>
+            </cac:AdditionalItemProperty>
+
+            <cac:AdditionalItemProperty>
+                <cbc:Name>Material</cbc:Name>
+                <cbc:Value>Stainless Steel</cbc:Value>
+            </cac:AdditionalItemProperty>
+        </cac:Item>
+
+        <!-- Price -->
+        <cac:Price>
+            <cbc:PriceAmount currencyID="USD">50.00</cbc:PriceAmount>
+            <cbc:BaseQuantity unitCode="EA">1</cbc:BaseQuantity>
+        </cac:Price>
+    </cac:InvoiceLine>
+
+    <!-- Line 2 -->
+    <cac:InvoiceLine>
+        <cbc:ID>2</cbc:ID>
+        <cbc:Note>Professional grade tools</cbc:Note>
+
+        <cbc:InvoicedQuantity unitCode="EA">50</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="USD">3750.00</cbc:LineExtensionAmount>
+        <cbc:AccountingCost>CC-PROD-002</cbc:AccountingCost>
+
+        <cac:OrderLineReference>
+            <cbc:LineID>20</cbc:LineID>
+            <cac:OrderReference>
+                <cbc:ID>PO-2025-12345</cbc:ID>
+            </cac:OrderReference>
+        </cac:OrderLineReference>
+
+        <cac:Item>
+            <cbc:Description>Professional Tool Set - 25 Piece</cbc:Description>
+            <cbc:Name>Tool Set PRO-25</cbc:Name>
+
+            <cac:BuyersItemIdentification>
+                <cbc:ID>TOOL-PRO25-BUY</cbc:ID>
+            </cac:BuyersItemIdentification>
+
+            <cac:SellersItemIdentification>
+                <cbc:ID>TL-PRO25</cbc:ID>
+            </cac:SellersItemIdentification>
+
+            <cac:StandardItemIdentification>
+                <cbc:ID schemeID="GTIN">09876543210987</cbc:ID>
+            </cac:StandardItemIdentification>
+
+            <cac:CommodityClassification>
+                <cbc:ItemClassificationCode listID="UNSPSC">27111700</cbc:ItemClassificationCode>
+            </cac:CommodityClassification>
+
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>8.875</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>SALES</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+
+            <cac:AdditionalItemProperty>
+                <cbc:Name>Case Material</cbc:Name>
+                <cbc:Value>Heavy Duty Plastic</cbc:Value>
+            </cac:AdditionalItemProperty>
+        </cac:Item>
+
+        <cac:Price>
+            <cbc:PriceAmount currencyID="USD">75.00</cbc:PriceAmount>
+            <cbc:BaseQuantity unitCode="EA">1</cbc:BaseQuantity>
+        </cac:Price>
+    </cac:InvoiceLine>
+
+    <!-- Line 3 -->
+    <cac:InvoiceLine>
+        <cbc:ID>3</cbc:ID>
+        <cbc:Note>Replacement parts kit</cbc:Note>
+
+        <cbc:InvoicedQuantity unitCode="EA">25</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="USD">1250.00</cbc:LineExtensionAmount>
+        <cbc:AccountingCost>CC-PARTS-001</cbc:AccountingCost>
+
+        <cac:OrderLineReference>
+            <cbc:LineID>30</cbc:LineID>
+            <cac:OrderReference>
+                <cbc:ID>PO-2025-12345</cbc:ID>
+            </cac:OrderReference>
+        </cac:OrderLineReference>
+
+        <cac:Item>
+            <cbc:Description>Replacement Parts Kit - Universal Fit</cbc:Description>
+            <cbc:Name>Parts Kit UNIV-100</cbc:Name>
+
+            <cac:BuyersItemIdentification>
+                <cbc:ID>PARTS-U100-BUY</cbc:ID>
+            </cac:BuyersItemIdentification>
+
+            <cac:SellersItemIdentification>
+                <cbc:ID>PK-UNIV100</cbc:ID>
+            </cac:SellersItemIdentification>
+
+            <cac:StandardItemIdentification>
+                <cbc:ID schemeID="GTIN">05678901234567</cbc:ID>
+            </cac:StandardItemIdentification>
+
+            <cac:CommodityClassification>
+                <cbc:ItemClassificationCode listID="UNSPSC">31201600</cbc:ItemClassificationCode>
+            </cac:CommodityClassification>
+
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>8.875</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>SALES</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+        </cac:Item>
+
+        <cac:Price>
+            <cbc:PriceAmount currencyID="USD">50.00</cbc:PriceAmount>
+            <cbc:BaseQuantity unitCode="EA">1</cbc:BaseQuantity>
+        </cac:Price>
+    </cac:InvoiceLine>
+
+</Invoice>

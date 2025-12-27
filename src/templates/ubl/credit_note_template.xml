@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    UBL 2.3 Credit Note Template for DBNAlliance
+    Purpose: Standard credit note format for returns, adjustments, and corrections
+    Standard: UBL 2.3 (Universal Business Language)
+    Network: DBNAlliance
+    Version: 1.0
+    Date: 2025-01-15
+
+    Common Use Cases:
+    - Product returns
+    - Price adjustments
+    - Overpayment corrections
+    - Billing errors
+-->
+<CreditNote xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2"
+            xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+            xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+
+    <!-- UBL Version -->
+    <cbc:UBLVersionID>2.3</cbc:UBLVersionID>
+
+    <!-- Customization ID - DBNAlliance Profile -->
+    <cbc:CustomizationID>urn:dbnalliance:ubl:2.3:creditnote:us</cbc:CustomizationID>
+
+    <!-- Profile ID -->
+    <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+
+    <!-- Credit Note Number -->
+    <cbc:ID>CN-2025-00001</cbc:ID>
+
+    <!-- Issue Date -->
+    <cbc:IssueDate>2025-01-20</cbc:IssueDate>
+
+    <!-- Issue Time -->
+    <cbc:IssueTime>10:15:00</cbc:IssueTime>
+
+    <!-- Credit Note Type Code
+         381 = Credit Note
+         383 = Debit Note
+    -->
+    <cbc:CreditNoteTypeCode>381</cbc:CreditNoteTypeCode>
+
+    <!-- Note/Reason for Credit Note -->
+    <cbc:Note>Credit issued for returned goods - damaged in transit</cbc:Note>
+
+    <!-- Tax Point Date -->
+    <cbc:TaxPointDate>2025-01-20</cbc:TaxPointDate>
+
+    <!-- Document Currency Code -->
+    <cbc:DocumentCurrencyCode>USD</cbc:DocumentCurrencyCode>
+
+    <!-- Tax Currency Code -->
+    <cbc:TaxCurrencyCode>USD</cbc:TaxCurrencyCode>
+
+    <!-- Accounting Cost -->
+    <cbc:AccountingCost>CC-RETURNS-001</cbc:AccountingCost>
+
+    <!-- Buyer Reference -->
+    <cbc:BuyerReference>RMA-2025-001</cbc:BuyerReference>
+
+    <!-- ==================================================================== -->
+    <!-- BILLING REFERENCE (Original Invoice) -->
+    <!-- ==================================================================== -->
+    <cac:BillingReference>
+        <cac:InvoiceDocumentReference>
+            <cbc:ID>INV-2025-00001</cbc:ID>
+            <cbc:IssueDate>2025-01-15</cbc:IssueDate>
+        </cac:InvoiceDocumentReference>
+    </cac:BillingReference>
+
+    <!-- Order Reference (if applicable) -->
+    <cac:OrderReference>
+        <cbc:ID>PO-2025-12345</cbc:ID>
+        <cbc:SalesOrderID>SO-2025-67890</cbc:SalesOrderID>
+    </cac:OrderReference>
+
+    <!-- Additional Document Reference (RMA, Return Authorization) -->
+    <cac:AdditionalDocumentReference>
+        <cbc:ID>RMA-2025-001</cbc:ID>
+        <cbc:DocumentType>Return Merchandise Authorization</cbc:DocumentType>
+        <cbc:DocumentDescription>Approved return for damaged goods</cbc:DocumentDescription>
+    </cac:AdditionalDocumentReference>
+
+    <!-- ==================================================================== -->
+    <!-- SUPPLIER (SELLER) PARTY INFORMATION -->
+    <!-- ==================================================================== -->
+    <cac:AccountingSupplierParty>
+        <cac:Party>
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="EIN">12-3456789</cbc:ID>
+            </cac:PartyIdentification>
+
+            <cac:PartyName>
+                <cbc:Name>ABC Manufacturing Inc.</cbc:Name>
+            </cac:PartyName>
+
+            <cac:PostalAddress>
+                <cbc:StreetName>123 Industrial Parkway</cbc:StreetName>
+                <cbc:AdditionalStreetName>Suite 500</cbc:AdditionalStreetName>
+                <cbc:CityName>Los Angeles</cbc:CityName>
+                <cbc:PostalZone>90001</cbc:PostalZone>
+                <cbc:CountrySubentity>CA</cbc:CountrySubentity>
+                <cbc:CountrySubentityCode>US-CA</cbc:CountrySubentityCode>
+                <cac:Country>
+                    <cbc:IdentificationCode>US</cbc:IdentificationCode>
+                    <cbc:Name>United States</cbc:Name>
+                </cac:Country>
+            </cac:PostalAddress>
+
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>12-3456789</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>EIN</cbc:ID>
+                    <cbc:Name>Federal Tax Identification</cbc:Name>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>SR-CA-123456789</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>STATE</cbc:ID>
+                    <cbc:Name>California Sales Tax</cbc:Name>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>ABC Manufacturing Incorporated</cbc:RegistrationName>
+                <cbc:CompanyID schemeID="EIN">12-3456789</cbc:CompanyID>
+            </cac:PartyLegalEntity>
+
+            <cac:Contact>
+                <cbc:Name>John Smith</cbc:Name>
+                <cbc:Telephone>+1-213-555-0100</cbc:Telephone>
+                <cbc:ElectronicMail>billing@abcmanufacturing.com</cbc:ElectronicMail>
+            </cac:Contact>
+        </cac:Party>
+    </cac:AccountingSupplierParty>
+
+    <!-- ==================================================================== -->
+    <!-- CUSTOMER (BUYER) PARTY INFORMATION -->
+    <!-- ==================================================================== -->
+    <cac:AccountingCustomerParty>
+        <cac:Party>
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="EIN">98-7654321</cbc:ID>
+            </cac:PartyIdentification>
+
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="BUYER">CUST-001234</cbc:ID>
+            </cac:PartyIdentification>
+
+            <cac:PartyName>
+                <cbc:Name>XYZ Retail Corporation</cbc:Name>
+            </cac:PartyName>
+
+            <cac:PostalAddress>
+                <cbc:StreetName>456 Commerce Boulevard</cbc:StreetName>
+                <cbc:AdditionalStreetName>Building A</cbc:AdditionalStreetName>
+                <cbc:CityName>New York</cbc:CityName>
+                <cbc:PostalZone>10001</cbc:PostalZone>
+                <cbc:CountrySubentity>NY</cbc:CountrySubentity>
+                <cbc:CountrySubentityCode>US-NY</cbc:CountrySubentityCode>
+                <cac:Country>
+                    <cbc:IdentificationCode>US</cbc:IdentificationCode>
+                    <cbc:Name>United States</cbc:Name>
+                </cac:Country>
+            </cac:PostalAddress>
+
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>98-7654321</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>EIN</cbc:ID>
+                    <cbc:Name>Federal Tax Identification</cbc:Name>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>XYZ Retail Corporation</cbc:RegistrationName>
+                <cbc:CompanyID schemeID="EIN">98-7654321</cbc:CompanyID>
+            </cac:PartyLegalEntity>
+
+            <cac:Contact>
+                <cbc:Name>Jane Doe</cbc:Name>
+                <cbc:Telephone>+1-212-555-0200</cbc:Telephone>
+                <cbc:ElectronicMail>accounts.payable@xyzretail.com</cbc:ElectronicMail>
+            </cac:Contact>
+        </cac:Party>
+    </cac:AccountingCustomerParty>
+
+    <!-- ==================================================================== -->
+    <!-- PAYMENT MEANS (Refund Method) -->
+    <!-- ==================================================================== -->
+    <cac:PaymentMeans>
+        <cbc:PaymentMeansCode>30</cbc:PaymentMeansCode> <!-- Credit Transfer -->
+        <cbc:InstructionNote>Refund will be issued via ACH transfer to original payment method</cbc:InstructionNote>
+
+        <!-- Payee Financial Account (Customer's Bank Account for refund) -->
+        <cac:PayeeFinancialAccount>
+            <cbc:ID>9876543210</cbc:ID>
+            <cbc:Name>XYZ Retail Corporation</cbc:Name>
+            <cac:FinancialInstitutionBranch>
+                <cbc:ID>021000089</cbc:ID>
+                <cbc:Name>Chase Bank</cbc:Name>
+            </cac:FinancialInstitutionBranch>
+        </cac:PayeeFinancialAccount>
+    </cac:PaymentMeans>
+
+    <!-- ==================================================================== -->
+    <!-- PAYMENT TERMS -->
+    <!-- ==================================================================== -->
+    <cac:PaymentTerms>
+        <cbc:Note>Refund will be processed within 5-7 business days</cbc:Note>
+    </cac:PaymentTerms>
+
+    <!-- ==================================================================== -->
+    <!-- TAX TOTAL -->
+    <!-- ==================================================================== -->
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="USD">443.75</cbc:TaxAmount>
+
+        <cac:TaxSubtotal>
+            <cbc:TaxableAmount currencyID="USD">5000.00</cbc:TaxableAmount>
+            <cbc:TaxAmount currencyID="USD">443.75</cbc:TaxAmount>
+            <cac:TaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>8.875</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>SALES</cbc:ID>
+                    <cbc:Name>Sales Tax</cbc:Name>
+                </cac:TaxScheme>
+            </cac:TaxCategory>
+        </cac:TaxSubtotal>
+    </cac:TaxTotal>
+
+    <!-- ==================================================================== -->
+    <!-- LEGAL MONETARY TOTAL -->
+    <!-- ==================================================================== -->
+    <cac:LegalMonetaryTotal>
+        <cbc:LineExtensionAmount currencyID="USD">5000.00</cbc:LineExtensionAmount>
+        <cbc:TaxExclusiveAmount currencyID="USD">5000.00</cbc:TaxExclusiveAmount>
+        <cbc:TaxInclusiveAmount currencyID="USD">5443.75</cbc:TaxInclusiveAmount>
+        <cbc:AllowanceTotalAmount currencyID="USD">0.00</cbc:AllowanceTotalAmount>
+        <cbc:ChargeTotalAmount currencyID="USD">0.00</cbc:ChargeTotalAmount>
+        <cbc:PrepaidAmount currencyID="USD">0.00</cbc:PrepaidAmount>
+        <cbc:PayableAmount currencyID="USD">5443.75</cbc:PayableAmount>
+    </cac:LegalMonetaryTotal>
+
+    <!-- ==================================================================== -->
+    <!-- CREDIT NOTE LINES -->
+    <!-- ==================================================================== -->
+
+    <!-- Line 1 - Returned Item -->
+    <cac:CreditNoteLine>
+        <cbc:ID>1</cbc:ID>
+        <cbc:Note>Returned due to shipping damage - units crushed</cbc:Note>
+
+        <!-- Credited Quantity -->
+        <cbc:CreditedQuantity unitCode="EA">100</cbc:CreditedQuantity>
+
+        <!-- Line Extension Amount -->
+        <cbc:LineExtensionAmount currencyID="USD">5000.00</cbc:LineExtensionAmount>
+
+        <cbc:AccountingCost>CC-RETURNS-001</cbc:AccountingCost>
+
+        <!-- Reference to Original Invoice Line -->
+        <cac:InvoiceReference>
+            <cbc:ID>INV-2025-00001</cbc:ID>
+        </cac:InvoiceReference>
+
+        <!-- Billing Reference (Original Invoice Line) -->
+        <cac:BillingReference>
+            <cac:InvoiceDocumentReference>
+                <cbc:ID>INV-2025-00001</cbc:ID>
+                <cbc:LineID>1</cbc:LineID>
+            </cac:InvoiceDocumentReference>
+        </cac:BillingReference>
+
+        <!-- Item -->
+        <cac:Item>
+            <cbc:Description>Premium Industrial Widget - Model X500 (RETURNED)</cbc:Description>
+            <cbc:Name>Industrial Widget X500</cbc:Name>
+
+            <cac:BuyersItemIdentification>
+                <cbc:ID>WIDGET-X500-BUY</cbc:ID>
+            </cac:BuyersItemIdentification>
+
+            <cac:SellersItemIdentification>
+                <cbc:ID>WGT-X500</cbc:ID>
+            </cac:SellersItemIdentification>
+
+            <cac:StandardItemIdentification>
+                <cbc:ID schemeID="GTIN">01234567890123</cbc:ID>
+            </cac:StandardItemIdentification>
+
+            <cac:CommodityClassification>
+                <cbc:ItemClassificationCode listID="UNSPSC">31201500</cbc:ItemClassificationCode>
+            </cac:CommodityClassification>
+
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>8.875</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>SALES</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+        </cac:Item>
+
+        <!-- Price -->
+        <cac:Price>
+            <cbc:PriceAmount currencyID="USD">50.00</cbc:PriceAmount>
+            <cbc:BaseQuantity unitCode="EA">1</cbc:BaseQuantity>
+        </cac:Price>
+    </cac:CreditNoteLine>
+
+</CreditNote>
